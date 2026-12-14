@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaludIntegral | Plataforma Médica Inclusiva y Accesible</title>
+  <!-- Tipografía moderna y legible (Plus Jakarta Sans / Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Iconos relacionados con salud (Phosphor Icons) -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Enlace de salto para accesibilidad por teclado (Diseño Inclusivo) -->
+  <a href="#main-content" class="skip-link">Saltar directamente al contenido principal</a>
+
+  <!-- ENCABEZADO Y NAVEGACIÓN PRINCIPAL (30% Turquesa #168C91) -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <i class="ph-fill ph-heartbeat"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">SaludIntegral</span>
+          <span class="brand-tagline">Atención médica pensada para ti</span>
+        </div>
+      </div>
+
+      <!-- Indicador global de estado del sistema (Usabilidad: Visibilidad del estado) -->
+      <div class="system-status-pill" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="global-status-text">Sistema activo · En línea</span>
+      </div>
+
+      <!-- Controles de accesibilidad transversal (Diseño Inclusivo: Opciones múltiples) -->
+      <div class="a11y-toolbar" aria-label="Herramientas de accesibilidad rápida">
+        <button type="button" class="btn-a11y" id="toggle-text-size" aria-pressed="false" title="Aumentar tamaño de letra en toda la pantalla">
+          <i class="ph ph-text-aa" aria-hidden="true"></i>
+          <span>Texto Grande</span>
+        </button>
+        <button type="button" class="btn-a11y btn-emergency" onclick="announceStatus('Línea de urgencias médicas disponible 24/7: 911 o al 0800-SALUD-YA.')">
+          <i class="ph-fill ph-phone-call" aria-hidden="true"></i>
+          <span>Urgencias 24h</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SELECTOR DE EXPERIENCIA POR SEGMENTO (Consistencia y Descubribilidad) -->
+    <nav class="segment-nav" aria-label="Selecciona tu perfil de atención">
+      <div class="container">
+        <p class="segment-prompt">Elige cómo deseas navegar hoy (cambia la interfaz según tu necesidad):</p>
+        <div class="segment-tabs" role="tablist">
+          <button type="button" class="segment-tab active" role="tab" aria-selected="true" aria-controls="panel-adultos" id="tab-adultos" data-target="panel-adultos">
+            <i class="ph-fill ph-stethoscope" aria-hidden="true"></i>
+            <div class="tab-label-group">
+              <span class="tab-title">1. Pacientes Adultos</span>
+              <span class="tab-desc">Especialidades, médicos y citas</span>
+            </div>
+          </button>
+
+          <button type="button" class="segment-tab" role="tab" aria-selected="false" aria-controls="panel-padres" id="tab-padres" data-target="panel-padres">
+            <i class="ph-fill ph-users-three" aria-hidden="true"></i>
+            <div class="tab-label-group">
+              <span class="tab-title">2. Padres de Familia</span>
+              <span class="tab-desc">Citas familiares y vacunación</span>
+            </div>
+          </button>
+
+          <button type="button" class="segment-tab" role="tab" aria-selected="false" aria-controls="panel-mayores" id="tab-mayores" data-target="panel-mayores">
+            <i class="ph-fill ph-hand-heart" aria-hidden="true"></i>
+            <div class="tab-label-group">
+              <span class="tab-title">3. Adultos Mayores</span>
+              <span class="tab-desc">Vista sencilla y asistente por voz</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL (60% Blanco #FFFFFF predominante) -->
+  <main id="main-content" class="main-content">
+    
+    <!-- Banner dinámico de retroalimentación inmediata (Visibilidad del estado del sistema) -->
+    <div class="container">
+      <div id="feedback-banner" class="feedback-banner hidden" role="alert" aria-live="assertive">
+        <div class="feedback-content">
+          <i class="ph-fill ph-check-circle" aria-hidden="true"></i>
+          <span id="feedback-message">Acción completada correctamente.</span>
+        </div>
+        <button type="button" class="btn-close-banner" onclick="closeBanner()" aria-label="Cerrar aviso">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         EXPERIENCIA 1: PACIENTES ADULTOS
+         Foco: Búsqueda de especialidades, médicos disponibles y reserva rápida
+    ====================================================================== -->
+    <section id="panel-adultos" class="experience-panel active" role="tabpanel" aria-labelledby="tab-adultos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="badge-turquoise">Atención Individual</span>
+            <h1>Encuentra tu especialista y reserva tu cita</h1>
+            <p class="section-subtitle">Filtra por especialidad, modalidad presencial o telemedicina, y confirma tu horario en 3 pasos.</p>
+          </div>
+          <!-- Paso actual visible (Visibilidad del estado del sistema) -->
+          <div class="stepper" aria-label="Progreso de reserva">
+            <div class="step active"><span class="step-num">1</span> Elige médico</div>
+            <div class="step-line"></div>
+            <div class="step" id="step-2-indicator"><span class="step-num">2</span> Horario</div>
+            <div class="step-line"></div>
+            <div class="step" id="step-3-indicator"><span class="step-num">3</span> Confirmación</div>
+          </div>
+        </div>
+
+        <!-- Buscador inclusivo con opciones múltiples (Texto, filtros rápidos y modalidad) -->
+        <div class="search-card">
+          <form class="search-grid" onsubmit="event.preventDefault(); filterDoctors();">
+            <div class="form-group">
+              <label for="specialty-select">Especialidad médica</label>
+              <div class="input-with-icon">
+                <i class="ph ph-first-aid-kit" aria-hidden="true"></i>
+                <select id="specialty-select" onchange="filterDoctors()">
+                  <option value="todas">Todas las especialidades</option>
+                  <option value="Medicina General">Medicina General</option>
+                  <option value="Cardiología">Cardiología</option>
+                  <option value="Dermatología">Dermatología</option>
+                  <option value="Traumatología">Traumatología</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="modality-select">Modalidad de atención</label>
+              <div class="input-with-icon">
+                <i class="ph ph-video-camera" aria-hidden="true"></i>
+                <select id="modality-select" onchange="filterDoctors()">
+                  <option value="todas">Presencial y Videollamada</option>
+                  <option value="Presencial">Solo en Clínica (Presencial)</option>
+                  <option value="Telemedicina">Desde casa (Videollamada)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="doctor-search">Nombre del médico (opcional)</label>
+              <div class="input-with-icon">
+                <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                <input type="text" id="doctor-search" placeholder="Ej. Dra. Mendoza..." oninput="filterDoctors()">
+              </div>
+            </div>
+
+            <div class="form-group form-action">
+              <button type="submit" class="btn-primary-orange full-width">
+                <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
+                Buscar Disponibilidad
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Resultados de Médicos Disponibles -->
+        <div class="results-meta">
+          <p id="doctors-count">Mostrando <strong>3 especialistas</strong> con turnos disponibles hoy</p>
+        </div>
+
+        <div class="cards-grid" id="doctors-list">
+          <!-- Tarjeta Médico 1 -->
+          <article class="card doctor-card" data-specialty="Cardiología" data-modality="Presencial" data-name="Dra. Elena Mendoza">
+            <div class="card-top">
+              <div class="avatar-circle" aria-hidden="true">EM</div>
+              <div class="doctor-info">
+                <span class="specialty-tag">Cardiología</span>
+                <h2>Dra. Elena Mendoza</h2>
+                <p class="doctor-meta"><i class="ph-fill ph-hospital" aria-hidden="true"></i> Sede Central · Consultorio 304</p>
+              </div>
+              <span class="availability-badge available">Disponible hoy</span>
+            </div>
+
+            <p class="card-description">Especialista en prevención cardiovascular y chequeos integrales. Atención cálida y explicaciones claras.</p>
+
+            <div class="slots-section">
+              <span class="slots-label">Selecciona un horario disponible hoy:</span>
+              <div class="slots-group" role="group" aria-label="Horarios Dra. Elena Mendoza">
+                <button type="button" class="slot-btn" onclick="selectSlot(this, 'Dra. Elena Mendoza', '10:30 AM')">10:30 AM</button>
+                <button type="button" class="slot-btn" onclick="selectSlot(this, 'Dra. Elena Mendoza', '12:00 PM')">12:00 PM</button>
+                <button type="button" class="slot-btn" onclick="selectSlot(this, 'Dra. Elena Mendoza', '04:15 PM')">04:15 PM</button>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <button type="button" class="btn-primary-orange full-width" onclick="confirmAdultBooking('Dra. Elena Mendoza')">
+                <i class="ph-bold ph-calendar-check" aria-hidden="true"></i>
+                Reservar Cita Ahora
+              </button>
+            </div>
+          </article>
+
+          <!-- Tarjeta Médico 2 -->
+          <article class="card doctor-card" data-specialty="Medicina General" data-modality="Telemedicina" data-name="Dr. Carlos Paredes">
+            <div class="card-top">
+              <div class="avatar-circle" aria-hidden="true">CP</div>
+              <div class="doctor-info">
+                <span class="specialty-tag">Medicina General</span>
+                <h2>Dr. Carlos Paredes</h2>
+                <p class="doctor-meta"><i class="ph-fill ph-video-camera" aria-hidden="true"></i> Telemedicina · Consulta Virtual</p>
+              </div>
+              <span class="availability-badge available">En línea ahora</span>
+            </div>
+
+            <p class="card-description">Diagnóstico general, lectura de análisis de laboratorio y renovación de recetas sin salir de casa.</p>
+
+            <div class="slots-section">
+              <span class="slots-label">Selecciona un horario disponible hoy:</span>
+              <div class="slots-group" role="group" aria-label="Horarios Dr. Carlos Paredes">
+                <button type="button" class="slot-btn" onclick="selectSlot(this, 'Dr. Carlos Paredes', '09:45 AM')">09:45 AM</button>
+                <button type="button" class="slot-btn" onclick="selectSlot(this, 'Dr. Carlos Paredes', '02:30 PM')">02:30 PM</button>
+                <button type="button" class="slot-btn" onclick="selectSlot(this, 'Dr. Carlos Paredes', '05:00 PM')">05:00 PM</button>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <button type="button" class="btn-primary-orange full-width" onclick="confirmAdultBooking('Dr. Carlos Paredes')">
+                <i class="ph-bold ph-calendar-check" aria-hidden="true"></i>
+                Reservar Cita Ahora
+              </button>
+            </div>
+          </article>
+
+          <!-- Tarjeta Médico 3 -->
+          <article class="card doctor-card" data-specialty="Dermatología" data-modality="Presencial" data-name="Dra. Sofía Valdivia">
+            <div class="card-top">
+              <div class="avatar-circle" aria-hidden="true">SV</div>
+              <div class="doctor-info">
+                <span class="specialty-tag">Dermatología</span>
+                <h2>Dra. Sofía Valdivia</h2>
+                <p class="doctor-meta"><i class="ph-fill ph-hospital" aria-hidden="true"></i> Sede Norte · Consultorio 108</p>
+              </div>
+              <span class="availability-badge available">Disponible mañana</span>
+            </div>
+
+            <p class="card-description">Cuidado clínico de la piel, alergias dermatológicas y control preventivo de lunares.</p>
+
+            <div class="slots-section">
+              <span class="slots-label">Selecciona un horario disponible mañana:</span>
+              <div class="slots-group" role="group" aria-label="Horarios Dra. Sofía Valdivia">
+                <button type="button" class="slot-btn" onclick="selectSlot(this, 'Dra. Sofía Valdivia', '08:30 AM')">08:30 AM</button>
+                <button type="button" class="slot-btn" onclick="selectSlot(this, 'Dra. Sofía Valdivia', '11:15 AM')">11:15 AM</button>
+                <button type="button" class="slot-btn" onclick="selectSlot(this, 'Dra. Sofía Valdivia', '03:45 PM')">03:45 PM</button>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <button type="button" class="btn-primary-orange full-width" onclick="confirmAdultBooking('Dra. Sofía Valdivia')">
+                <i class="ph-bold ph-calendar-check" aria-hidden="true"></i>
+                Reservar Cita Ahora
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         EXPERIENCIA 2: PADRES DE FAMILIA
+         Foco: Gestión de citas familiares, campañas de vacunación y recordatorios
+    ====================================================================== -->
+    <section id="panel-padres" class="experience-panel" role="tabpanel" aria-labelledby="tab-padres" hidden>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="badge-turquoise">Cuidado Familiar</span>
+            <h1>Salud de tus hijos y calendario de vacunación</h1>
+            <p class="section-subtitle">Administra las citas de toda tu familia desde un solo lugar y activa recordatorios automáticos.</p>
+          </div>
+          <button type="button" class="btn-primary-orange" onclick="announceStatus('Abriendo formulario para agendar nueva cita pediátrica o familiar.')">
+            <i class="ph-bold ph-plus-circle" aria-hidden="true"></i>
+            Nueva Cita Familiar
+          </button>
+        </div>
+
+        <!-- Selector rápido de integrantes de la familia (Consistencia y Correspondencia con el mundo real) -->
+        <div class="family-bar" aria-label="Integrantes del grupo familiar">
+          <span class="family-bar-title"><i class="ph-fill ph-users" aria-hidden="true"></i> Integrantes:</span>
+          <button type="button" class="family-pill active" onclick="filterFamilyMember(this, 'todos')">Todos (3)</button>
+          <button type="button" class="family-pill" onclick="filterFamilyMember(this, 'Mateo')">Mateo (4 años)</button>
+          <button type="button" class="family-pill" onclick="filterFamilyMember(this, 'Lucía')">Lucía (8 años)</button>
+          <button type="button" class="family-pill" onclick="filterFamilyMember(this, 'Ana')">Ana (Madre)</button>
+        </div>
+
+        <div class="two-col-layout">
+          <!-- Columna Izquierda: Próximas Citas Familiares y Recordatorios -->
+          <div class="col-main">
+            <h2 class="subsection-title"><i class="ph-fill ph-calendar-heart" aria-hidden="true"></i> Próximas Citas Familiares</h2>
+            
+            <div class="stack-list">
+              <div class="card family-appointment-card" data-member="Mateo">
+                <div class="appt-date-box">
+                  <span class="appt-day">18</span>
+                  <span class="appt-month">DIC</span>
+                </div>
+                <div class="appt-details">
+                  <div class="appt-header-row">
+                    <span class="member-badge">Mateo (4 años)</span>
+                    <span class="status-confirmed"><i class="ph-fill ph-check-circle"></i> Confirmada</span>
+                  </div>
+                  <h3>Control de Niño Sano · Pediatría</h3>
+                  <p><i class="ph ph-user-circle"></i> Dr. Andrés Salazar · <strong>10:00 AM</strong> (Sede Central)</p>
+                </div>
+                <div class="appt-actions">
+                  <label class="toggle-reminder" title="Activar o desactivar recordatorio por WhatsApp y SMS">
+                    <input type="checkbox" checked onchange="toggleReminderAlert(this, 'Control de Mateo')">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-text">Recordatorio</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="card family-appointment-card" data-member="Lucía">
+                <div class="appt-date-box">
+                  <span class="appt-day">22</span>
+                  <span class="appt-month">DIC</span>
+                </div>
+                <div class="appt-details">
+                  <div class="appt-header-row">
+                    <span class="member-badge">Lucía (8 años)</span>
+                    <span class="status-pending"><i class="ph-fill ph-clock"></i> Pendiente de confirmar</span>
+                  </div>
+                  <h3>Odontopediatría Preventiva</h3>
+                  <p><i class="ph ph-user-circle"></i> Dra. Valeria Ríos · <strong>04:30 PM</strong> (Sede Norte)</p>
+                </div>
+                <div class="appt-actions">
+                  <button type="button" class="btn-secondary-turquoise" onclick="confirmFamilyAppt(this, 'Lucía')">
+                    Confirmar Asistencia
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Canales de Recordatorio (Diseño Inclusivo: Opciones múltiples) -->
+            <div class="card reminder-prefs-card">
+              <h3><i class="ph-fill ph-bell-ringing" aria-hidden="true"></i> ¿Cómo prefieres recibir los recordatorios familiares?</h3>
+              <p class="small-muted">Elige uno o varios canales para no olvidar ninguna vacuna o control médico:</p>
+              <div class="checkbox-row">
+                <label class="custom-check">
+                  <input type="checkbox" checked onchange="announceStatus('Preferencia de WhatsApp actualizada.')">
+                  <span><i class="ph-fill ph-whatsapp-logo"></i> Mensaje de WhatsApp (24h antes)</span>
+                </label>
+                <label class="custom-check">
+                  <input type="checkbox" checked onchange="announceStatus('Preferencia de correo electrónico actualizada.')">
+                  <span><i class="ph-fill ph-envelope-simple"></i> Correo electrónico con indicaciones</span>
+                </label>
+                <label class="custom-check">
+                  <input type="checkbox" onchange="announceStatus('Preferencia de llamada automática actualizada.')">
+                  <span><i class="ph-fill ph-phone"></i> Llamada telefónica recordatoria</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Campañas de Vacunación Activas -->
+          <aside class="col-side">
+            <h2 class="subsection-title"><i class="ph-fill ph-syringe" aria-hidden="true"></i> Campañas de Vacunación</h2>
+            
+            <div class="card campaign-card highlight-border">
+              <span class="campaign-tag">Campaña Nacional Gratuita</span>
+              <h3>Refuerzo Influenza y Neumococo</h3>
+              <p>Protección estacional recomendada para niños menores de 10 años. Sin costo con tu seguro o documento de identidad.</p>
+              
+              <div class="vaccine-progress">
+                <div class="progress-header">
+                  <span>Esquema de Mateo (4 años)</span>
+                  <strong>85% completo</strong>
+                </div>
+                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-fill" style="width: 85%;"></div>
+                </div>
+                <p class="progress-note">Pendiente: Refuerzo anual Influenza</p>
+              </div>
+
+              <button type="button" class="btn-primary-orange full-width" onclick="announceStatus('¡Cupo de vacunación reservado para Mateo en el módulo rápido de enfermería!')">
+                <i class="ph-bold ph-shield-check" aria-hidden="true"></i>
+                Agendar Vacuna para Mateo
+              </button>
+            </div>
+
+            <div class="card campaign-card">
+              <span class="campaign-tag">Prevención Escolar</span>
+              <h3>Vacuna VPH y Tétanos (9 a 13 años)</h3>
+              <p>Jornada especial los sábados por la mañana para familias en todas nuestras sedes.</p>
+              <button type="button" class="btn-secondary-turquoise full-width" onclick="announceStatus('Has activado un recordatorio para cuando Lucía cumpla 9 años.')">
+                <i class="ph-bold ph-bell-plus" aria-hidden="true"></i>
+                Crear Recordatorio Futuro
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         EXPERIENCIA 3: ADULTOS MAYORES
+         Foco: Interfaz sencilla, botones grandes, textos claros y asistente por voz
+    ====================================================================== -->
+    <section id="panel-mayores" class="experience-panel senior-mode" role="tabpanel" aria-labelledby="tab-mayores" hidden>
+      <div class="container">
+        <div class="senior-header">
+          <h1>Hola, ¿en qué te ayudamos hoy?</h1>
+          <p class="senior-subtitle">Toca un botón grande o habla con nuestro asistente virtual.</p>
+        </div>
+
+        <!-- ASISTENTE VIRTUAL POR VOZ PROTAGONISTA (Diseño Inclusivo: Situación del usuario y Opciones múltiples) -->
+        <div class="voice-assistant-card" role="region" aria-label="Asistente Virtual por Voz">
+          <div class="voice-info">
+            <div class="voice-badge">
+              <i class="ph-fill ph-microphone-stage" aria-hidden="true"></i>
+              <span>Asistente por Voz</span>
+            </div>
+            <h2>¿Prefieres hablar en lugar de escribir?</h2>
+            <p id="voice-status-prompt">Presiona el botón naranja y di en voz alta lo que necesitas. Por ejemplo: <em>"Quiero pedir una cita con mi médico"</em> o <em>"Leer mis recetas"</em>.</p>
+          </div>
+
+          <div class="voice-controls">
+            <button type="button" id="voice-mic-btn" class="btn-voice-giant" onclick="toggleVoiceAssistant()" aria-pressed="false">
+              <span class="mic-icon-wrap" aria-hidden="true">
+                <i class="ph-fill ph-microphone"></i>
+              </span>
+              <span class="mic-btn-text" id="voice-btn-label">Tocar para Hablar</span>
+            </button>
+          </div>
+
+          <!-- Transcripción / respuesta visual clara del asistente (Visibilidad del estado) -->
+          <div id="voice-transcript-box" class="voice-transcript hidden" aria-live="polite">
+            <p class="transcript-user" id="transcript-user-text"></p>
+            <p class="transcript-reply" id="transcript-reply-text"></p>
+          </div>
+        </div>
+
+        <!-- BOTONES GIGANTES Y CLAROS (Simplicidad, Consistencia y Estándares) -->
+        <h2 class="senior-actions-title">O elige una opción tocando un recuadro:</h2>
+        <div class="senior-grid">
+          <button type="button" class="senior-big-btn" onclick="seniorAction('Pedir una Cita Médica', 'Te estamos conectando con recepción preferencial para agendar tu cita sin filas.')">
+            <div class="senior-icon-circle">
+              <i class="ph-fill ph-calendar-plus" aria-hidden="true"></i>
+            </div>
+            <span class="senior-btn-title">1. Pedir una Cita</span>
+            <span class="senior-btn-desc">Agenda con tu médico de cabecera de forma fácil.</span>
+          </button>
+
+          <button type="button" class="senior-big-btn" onclick="seniorAction('Ver mis Próximas Citas', 'Tienes una cita confirmada el Viernes 19 de Diciembre a las 09:30 AM con el Dr. Morales.')">
+            <div class="senior-icon-circle">
+              <i class="ph-fill ph-clock-afternoon" aria-hidden="true"></i>
+            </div>
+            <span class="senior-btn-title">2. Mis Próximas Citas</span>
+            <span class="senior-btn-desc">Revisa el día y la hora de tu consulta.</span>
+          </button>
+
+          <button type="button" class="senior-big-btn" onclick="seniorAction('Mis Medicinas y Recetas', 'Recuerda tomar tu pastilla para la presión hoy a las 08:00 PM después de cenar.')">
+            <div class="senior-icon-circle">
+              <i class="ph-fill ph-pill" aria-hidden="true"></i>
+            </div>
+            <span class="senior-btn-title">3. Mis Medicinas</span>
+            <span class="senior-btn-desc">Consulta tus recetas y horarios de toma.</span>
+          </button>
+
+          <button type="button" class="senior-big-btn senior-help-btn" onclick="seniorAction('Llamar a un Asesor Humano', 'Un asesor de salud te llamará a tu teléfono registrado en menos de 1 minuto.')">
+            <div class="senior-icon-circle orange-circle">
+              <i class="ph-fill ph-phone-call" aria-hidden="true"></i>
+            </div>
+            <span class="senior-btn-title">4. Pedir Ayuda por Teléfono</span>
+            <span class="senior-btn-desc">Una persona amable te llamará para ayudarte.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA (30% Turquesa #168C91) -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <i class="ph-fill ph-heartbeat" aria-hidden="true"></i>
+        <span><strong>SaludIntegral</strong> · Plataforma de Salud Accesible</span>
+      </div>
+      <div class="footer-links">
+        <span><i class="ph-fill ph-shield-check" aria-hidden="true"></i> Datos médicos protegidos</span>
+        <span><i class="ph-fill ph-wheelchair" aria-hidden="true"></i> Diseño Inclusivo WCAG AA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script ligero para interactividad real de las 3 experiencias y visibilidad del estado -->
+  <script>
+    // Cambio entre las 3 experiencias (Tabs accesibles)
+    const tabs = document.querySelectorAll('.segment-tab');
+    const panels = document.querySelectorAll('.experience-panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        panels.forEach(p => {
+          p.classList.remove('active');
+          p.hidden = true;
+        });
+
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        const targetPanel = document.getElementById(tab.dataset.target);
+        targetPanel.classList.add('active');
+        targetPanel.hidden = false;
+
+        const title = tab.querySelector('.tab-title').textContent;
+        document.getElementById('global-status-text').textContent = `Vista activa: ${title}`;
+        closeBanner();
+      });
+    });
+
+    // Control global de tamaño de texto (Diseño Inclusivo)
+    const textToggleBtn = document.getElementById('toggle-text-size');
+    textToggleBtn.addEventListener('click', () => {
+      const isLarge = document.documentElement.classList.toggle('large-text-mode');
+      textToggleBtn.setAttribute('aria-pressed', isLarge);
+      textToggleBtn.classList.toggle('active', isLarge);
+      announceStatus(isLarge ? 'Tamaño de texto ampliado activado para mayor comodidad.' : 'Tamaño de texto estándar restablecido.');
+    });
+
+    // Sistema de mensajes claros (Visibilidad del estado del sistema)
+    function announceStatus(message) {
+      const banner = document.getElementById('feedback-banner');
+      const msgEl = document.getElementById('feedback-message');
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeBanner() {
+      document.getElementById('feedback-banner').classList.add('hidden');
+    }
+
+    // Experiencia 1: Selección de horario y filtro
+    let selectedSlots = {};
+    function selectSlot(btn, doctorName, time) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedSlots[doctorName] = time;
+
+      document.getElementById('step-2-indicator').classList.add('active');
+      announceStatus(`Horario ${time} seleccionado con ${doctorName}. Haz clic en "Reservar Cita Ahora" para confirmar.`);
+    }
+
+    function confirmAdultBooking(doctorName) {
+      const time = selectedSlots[doctorName] || 'el próximo turno disponible';
+      document.getElementById('step-2-indicator').classList.add('active');
+      document.getElementById('step-3-indicator').classList.add('active');
+      announceStatus(`¡Cita confirmada! Tu consulta con ${doctorName} a las ${time} ha sido agendada. Te enviamos el comprobante.`);
+    }
+
+    function filterDoctors() {
+      const spec = document.getElementById('specialty-select').value;
+      const mod = document.getElementById('modality-select').value;
+      const query = document.getElementById('doctor-search').value.toLowerCase();
+      const cards = document.querySelectorAll('.doctor-card');
+      let visible = 0;
+
+      cards.forEach(card => {
+        const matchSpec = spec === 'todas' || card.dataset.specialty === spec;
+        const matchMod = mod === 'todas' || card.dataset.modality === mod;
+        const matchName = card.dataset.name.toLowerCase().includes(query);
+
+        if (matchSpec && matchMod && matchName) {
+          card.style.display = 'flex';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('doctors-count').innerHTML = `Mostrando <strong>${visible} especialista(s)</strong> disponibles`;
+    }
+
+    // Experiencia 2: Padres de familia
+    function filterFamilyMember(pill, member) {
+      document.querySelectorAll('.family-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const cards = document.querySelectorAll('.family-appointment-card');
+      cards.forEach(c => {
+        c.style.display = (member === 'todos' || c.dataset.member === member) ? 'flex' : 'none';
+      });
+    }
+
+    function toggleReminderAlert(checkbox, label) {
+      announceStatus(checkbox.checked 
+        ? `Recordatorio automático activado para: ${label}.` 
+        : `Recordatorio desactivado para: ${label}.`);
+    }
+
+    function confirmFamilyAppt(btn, member) {
+      const card = btn.closest('.family-appointment-card');
+      const badge = card.querySelector('.status-pending');
+      badge.className = 'status-confirmed';
+      badge.innerHTML = '<i class="ph-fill ph-check-circle"></i> Confirmada';
+      btn.textContent = 'Asistencia Confirmada';
+      btn.disabled = true;
+      announceStatus(`Has confirmado la cita médica de ${member}.`);
+    }
+
+    // Experiencia 3: Adultos Mayores y Asistente Virtual por Voz
+    let isListening = false;
+    function toggleVoiceAssistant() {
+      const btn = document.getElementById('voice-mic-btn');
+      const label = document.getElementById('voice-btn-label');
+      const transcriptBox = document.getElementById('voice-transcript-box');
+      const userText = document.getElementById('transcript-user-text');
+      const replyText = document.getElementById('transcript-reply-text');
+
+      if (!isListening) {
+        isListening = true;
+        btn.classList.add('listening');
+        btn.setAttribute('aria-pressed', 'true');
+        label.textContent = 'Escuchando... Habla ahora';
+        transcriptBox.classList.remove('hidden');
+        userText.textContent = '🎙️ Escuchando tu voz...';
+        replyText.textContent = '';
+
+        setTimeout(() => {
+          isListening = false;
+          btn.classList.remove('listening');
+          btn.setAttribute('aria-pressed', 'false');
+          label.textContent = 'Tocar para Hablar de Nuevo';
+          userText.innerHTML = '<strong>Tú dijiste:</strong> "Quiero saber cuándo es mi próxima cita médica"';
+          replyText.innerHTML = '<strong>Asistente SaludIntegral:</strong> "Tienes una cita confirmada el <strong>Viernes 19 de Diciembre a las 09:30 AM</strong> con el Dr. Morales en el Consultorio 102 (Primer Piso)."';
+          announceStatus('Respuesta del asistente por voz lista.');
+        }, 2200);
+      }
+    }
+
+    function seniorAction(title, detail) {
+      announceStatus(`${title}: ${detail}`);
+    }
+  </script>
+</body>
+</html>
